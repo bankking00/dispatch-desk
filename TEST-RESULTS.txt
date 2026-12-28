@@ -1,0 +1,196 @@
+
+============================================================
+DISPATCH DESK - TEST RESULTS
+============================================================
+
+1. TEST ENVIRONMENT
+------------------------------------------------------------
+
+Operating System: Windows 11
+Runtime: Node.js
+Database: SQLite
+Test Framework: Node.js built-in test runner
+Test Command: npm.cmd test
+
+Test Strategy:
+- Isolated temporary databases
+- Deterministic clock and random values
+- Transaction and state transition verification
+- Manual browser-based functional testing
+
+
+2. AUTOMATED TEST RESULTS
+------------------------------------------------------------
+
+[PASS] 01. Routine matching and terminal acceptance
+
+[PASS] 02. Unresolved routing remains pending without
+           exposing its outcome
+
+[PASS] 03. Late response cannot overwrite accepted
+           manual assignment
+
+[PASS] 04. Retry supersedes old routing without
+           blocking another task
+
+[PASS] 05. Decline, no match, failure and recovery
+
+[PASS] 06. Restart preserves requests and history
+           without duplicate processing
+
+[PASS] 07. Invalid expertise and stale writes
+           leave state unchanged
+
+[PASS] 08. Draft submission and withdrawal
+           ignore late results
+
+[PASS] 09. Routing responses respect the
+           5-20 second delay bounds
+
+[PASS] 10. Invalid creation rolls back
+           task and history together
+
+[PASS] 11. Illegal transitions cannot mutate
+           a pending task
+
+[PASS] 12. Normal routing matches at the
+           20 percent probability boundary
+
+
+3. AUTOMATED TEST SUMMARY
+------------------------------------------------------------
+
+Total Tests:    12
+Passed:         12
+Failed:         0
+Cancelled:      0
+Skipped:        0
+Todo:           0
+
+Execution Time: 228.4047 ms
+Pass Rate:      100%
+
+Overall Automated Test Result: PASS
+
+
+4. HTTP INTEGRATION TESTS
+------------------------------------------------------------
+
+The initial HTTP integration smoke test verified:
+
+[PASS] Static asset delivery
+[PASS] Database initialization and seed data
+[PASS] Application state retrieval
+[PASS] Task creation
+[PASS] Manual assignment
+[PASS] Assignment decline
+[PASS] Assignment recovery
+[PASS] Assignment acceptance
+
+Result: PASS
+
+The HTTP smoke test was performed before the final server
+refactoring. The updated server startup was subsequently
+verified locally.
+
+
+5. MANUAL FUNCTIONAL VERIFICATION
+------------------------------------------------------------
+
+The following workflows were exercised through the browser
+during application development.
+
+[PASS] Application startup
+[PASS] Initial dashboard rendering
+[PASS] Seeded tasks and contributor directory
+[PASS] Task creation and submission
+[PASS] Automatic expertise-based matching
+[PASS] Long-running routing warning
+[PASS] Unresolved routing remains pending
+[PASS] Manual intervention during routing
+[PASS] Late routing response protection
+[PASS] Contributor acceptance
+[PASS] Assignment decline and recovery
+[PASS] Simulated assignment failure
+[PASS] Automatic routing retry
+[PASS] Concurrent routing requests
+[PASS] Browser refresh persistence
+[PASS] Server restart data persistence
+[PASS] Activity history preservation
+
+Restart during active matching:
+The task and resulting assignment were observed after a
+server restart. The automated test independently confirms
+that pending requests survive a restart and resume
+processing without duplicate execution.
+
+
+6. DATA INTEGRITY VERIFICATION
+------------------------------------------------------------
+
+[PASS] Single active assignee per task
+[PASS] Required expertise validation
+[PASS] Terminal acceptance state
+[PASS] Request identity validation
+[PASS] Stale task version rejection
+[PASS] Transaction rollback
+[PASS] Duplicate request processing prevention
+[PASS] Persistent activity history
+[PASS] Duplicate seed data prevention
+
+
+7. VERIFIED NON-HAPPY PATH
+------------------------------------------------------------
+
+Scenario: Operator intervention during automatic routing.
+
+Steps:
+1. Create a task using a forced matching response.
+2. Immediately assign an eligible contributor manually.
+3. Allow the outstanding routing request to return.
+4. Inspect the current assignment and activity history.
+
+Observed Result:
+- Manual assignment remained unchanged.
+- Superseded routing response was ignored.
+- Late response was recorded in the activity history.
+
+Result: PASS
+
+
+8. TESTING LIMITATIONS
+------------------------------------------------------------
+
+- Comprehensive automated browser testing is not included
+  in the current scope.
+
+- The final frontend refinements require a complete manual
+  regression check.
+
+- The HTTP integration smoke test should be repeated against
+  the final server revision.
+
+- Production-scale load, distributed processing, and security
+  testing were not performed.
+
+- Deterministic probability tests verify routing decision
+  boundaries rather than statistical distributions.
+
+
+9. FINAL ASSESSMENT
+------------------------------------------------------------
+
+Core Backend Functionality: PASS
+Routing Engine:             PASS
+Concurrency Protection:      PASS
+Recovery Workflow:          PASS
+Database Persistence:       PASS
+Automated Domain Tests:      12/12 PASS
+
+Core operational workflows have been implemented and
+verified. Final frontend regression testing remains a
+release-readiness task.
+
+============================================================
+END OF TEST REPORT
+============================================================

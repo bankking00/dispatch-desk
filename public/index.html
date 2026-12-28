@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Dispatch Desk — Expertise-based task assignment and routing management.">
+
+    <title>Dispatch Desk</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- Application header -->
+    <header>
+        <div class="brand">
+            <span class="logo" aria-hidden="true">D</span>
+
+            <div>
+                Dispatch Desk
+                <small>Assignment operations</small>
+            </div>
+        </div>
+
+        <span id="connection"
+              class="connection"
+              role="status">
+            Connecting…
+        </span>
+    </header>
+
+    <main>
+
+        <!-- Workspace introduction -->
+        <section class="intro" aria-labelledby="page-title">
+            <div>
+                <div class="eyebrow">WORKSPACE / OPERATIONS</div>
+
+                <h1 id="page-title">Assignment queue</h1>
+
+                <p>
+                    Monitor routing, resolve exceptions,
+                    and keep work moving.
+                </p>
+            </div>
+
+            <button id="new" class="primary" type="button">
+                ＋ New task
+            </button>
+        </section>
+
+        <!-- Dashboard metrics -->
+        <section id="metrics"
+                 class="metrics"
+                 aria-label="Queue summary">
+        </section>
+
+        <!-- Assignment workspace -->
+        <div class="workspace">
+
+            <!-- Task queue -->
+            <section class="panel queue"
+                     aria-labelledby="queue-title">
+
+                <div class="panel-head">
+                    <h2 id="queue-title">
+                        Tasks
+                        <span id="count" class="muted"></span>
+                    </h2>
+
+                    <input id="search"
+                           type="search"
+                           placeholder="Search tasks…"
+                           aria-label="Search tasks"
+                           autocomplete="off">
+                </div>
+
+                <!-- Status filters -->
+                <div id="filters"
+                     class="filters"
+                     role="group"
+                     aria-label="Filter tasks by status">
+                </div>
+
+                <!-- Task table -->
+                <div class="table-scroll">
+                    <table aria-label="Task assignment queue">
+                        <thead>
+                            <tr>
+                                <th scope="col">Task / expertise</th>
+                                <th scope="col">Priority</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Contributor</th>
+                                <th scope="col">Age</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows">
+                            <!-- Rendered by app.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Selected task details -->
+            <aside id="detail"
+                   class="panel detail"
+                   aria-label="Task details">
+
+                <p>Select a task to inspect it.</p>
+
+            </aside>
+
+        </div>
+
+        <!-- Contributor directory -->
+        <section class="panel people"
+                 aria-labelledby="contributors-title">
+
+            <div class="panel-head">
+                <h2 id="contributors-title">Contributors</h2>
+
+                <span class="muted">
+                    Expertise directory
+                </span>
+            </div>
+
+            <div id="people">
+                <!-- Rendered by app.js -->
+            </div>
+
+        </section>
+
+        <!-- Workspace footer -->
+        <footer>
+            Local simulation · Pending requests may be slow
+            or may never return. Acceptance completes routing.
+        </footer>
+
+    </main>
+
+    <!-- Create task dialog -->
+    <dialog id="create-dialog"
+            aria-labelledby="dialog-title">
+
+        <form id="create-form">
+
+            <div class="dialog-head">
+                <h2 id="dialog-title">Create task</h2>
+
+                <button id="close"
+                        type="button"
+                        aria-label="Close dialog">
+                    ×
+                </button>
+            </div>
+
+            <!-- Task title -->
+            <label for="task-title">
+                Task title
+
+                <input id="task-title"
+                       name="title"
+                       type="text"
+                       required
+                       maxlength="120"
+                       placeholder="e.g. Review invoice annotations"
+                       autocomplete="off"
+                       autofocus>
+            </label>
+
+            <!-- Required expertise -->
+            <label for="task-expertise">
+                Expertise
+
+                <select id="task-expertise"
+                        name="expertise"
+                        required>
+                    <!-- Populated by app.js -->
+                </select>
+            </label>
+
+            <!-- Task priority -->
+            <label for="task-priority">
+                Priority
+
+                <select id="task-priority" name="priority">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                </select>
+            </label>
+
+            <!-- Routing simulation -->
+            <label for="task-scenario">
+                Routing simulation
+
+                <select id="task-scenario"
+                        name="scenario"
+                        aria-describedby="simulation-description">
+
+                    <option value="random">
+                        Normal behavior (20% unresolved)
+                    </option>
+
+                    <option value="match">
+                        Force matching response
+                    </option>
+
+                    <option value="never">
+                        Force unresolved request
+                    </option>
+
+                    <option value="no-match">
+                        Force no match
+                    </option>
+
+                </select>
+            </label>
+
+            <p id="simulation-description" class="muted">
+                Simulation controls are for demonstrations.
+                Normal routing does not reveal its future outcome.
+            </p>
+
+            <!-- Form actions -->
+            <div class="actions">
+                <button type="submit" value="draft">
+                    Save draft
+                </button>
+
+                <button type="submit"
+                        value="submit"
+                        class="primary">
+                    Create &amp; route
+                </button>
+            </div>
+
+            <!-- Form validation feedback -->
+            <p id="form-error" role="alert"></p>
+
+        </form>
+
+    </dialog>
+
+    <!-- Application notifications -->
+    <div id="toast" role="status" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+
+</body>
+
+</html>
