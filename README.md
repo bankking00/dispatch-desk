@@ -124,7 +124,6 @@ dispatch-desk/
 ├── .gitignore
 ├── README.md
 ├── TEST-RESULTS.txt
-├── WALKTHROUGH.md
 └── SUBMISSION.md
 ```
 
